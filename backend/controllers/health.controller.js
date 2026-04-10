@@ -1,7 +1,7 @@
 const mockData = require('../services/mockData.service');
 
 exports.healthz = async (_req, res) => {
-  return res.status(200).json({ status: 'ok' });
+  return res.status(200).send({ status: 'ok' });
 };
 
 exports.readyz = async (_req, res) => {
