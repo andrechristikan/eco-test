@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const dotenv = require('dotenv');
+const packageJson = require('./package.json')
 
 function loadEnvIfPresent(filePath) {
   if (filePath && fs.existsSync(filePath)) {
@@ -31,4 +32,7 @@ module.exports = {
   blockedAddresses: (process.env.BLOCKED_ADDRESSES || '0x91db0dbd7ee9ea405852f65f044739c90cd076d5').split(',').filter(Boolean),
   /** Wallet decryption key; override via EKEY in production */
   ekey: process.env.EKEY || 'local-dev-only-change-EKEY-in-production',
+  // app name and version from package.json
+  appName: 'eco-platform-api',
+  appVersion: packageJson.version,
 };

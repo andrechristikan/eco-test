@@ -5,6 +5,10 @@
 
 class MockDataService {
   constructor() {
+    // Service dependency state
+    this.initialized = false;
+    this.initializedAt = null;
+
     // Initialize in-memory data stores
     this.users = new Map();
     this.wallets = new Map();
@@ -21,6 +25,13 @@ class MockDataService {
     
     // Initialize with sample data
     this.initializeSampleData();
+  }
+
+  getServiceState() {
+    return {
+      initialized: this.initialized,
+      initializedAt: this.initializedAt,
+    };
   }
 
   initializeSampleData() {
@@ -114,6 +125,9 @@ class MockDataService {
       tickets: 1,
       ticketMessages: 1,
     };
+
+    this.initialized = true;
+    this.initializedAt = new Date();
   }
 
   // User operations
